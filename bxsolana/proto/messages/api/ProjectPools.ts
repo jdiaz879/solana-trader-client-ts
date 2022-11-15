@@ -1,4 +1,9 @@
 import {
+  Type as Project,
+  name2num,
+  num2name,
+} from "./Project.js";
+import {
   Type as ProjectPool,
   encodeJson as encodeJson_1,
   decodeJson as decodeJson_1,
@@ -17,16 +22,15 @@ import {
   default as serialize,
 } from "../../runtime/wire/serialize.js";
 import {
-  tsValueToWireValueFns,
-  wireValueToTsValueFns,
-} from "../../runtime/wire/scalar.js";
+  default as Long,
+} from "../../runtime/Long.js";
 import {
   default as deserialize,
 } from "../../runtime/wire/deserialize.js";
 
 export declare namespace $.api {
   export type ProjectPools = {
-    project: string;
+    project: Project;
     pools: ProjectPool[];
   }
 }
@@ -34,7 +38,7 @@ export type Type = $.api.ProjectPools;
 
 export function getDefaultValue(): $.api.ProjectPools {
   return {
-    project: "",
+    project: "P_UNKNOWN",
     pools: [],
   };
 }
@@ -48,14 +52,14 @@ export function createValue(partialValue: Partial<$.api.ProjectPools>): $.api.Pr
 
 export function encodeJson(value: $.api.ProjectPools): unknown {
   const result: any = {};
-  if (value.project !== undefined) result.project = tsValueToJsonValueFns.string(value.project);
+  if (value.project !== undefined) result.project = tsValueToJsonValueFns.enum(value.project);
   result.pools = value.pools.map(value => encodeJson_1(value));
   return result;
 }
 
 export function decodeJson(value: any): $.api.ProjectPools {
   const result = getDefaultValue();
-  if (value.project !== undefined) result.project = jsonValueToTsValueFns.string(value.project);
+  if (value.project !== undefined) result.project = jsonValueToTsValueFns.enum(value.project) as Project;
   result.pools = value.pools?.map((value: any) => decodeJson_1(value)) ?? [];
   return result;
 }
@@ -65,7 +69,7 @@ export function encodeBinary(value: $.api.ProjectPools): Uint8Array {
   if (value.project !== undefined) {
     const tsValue = value.project;
     result.push(
-      [1, tsValueToWireValueFns.string(tsValue)],
+      [1, { type: WireType.Varint as const, value: new Long(name2num[tsValue as keyof typeof name2num]) }],
     );
   }
   for (const tsValue of value.pools) {
@@ -83,7 +87,7 @@ export function decodeBinary(binary: Uint8Array): $.api.ProjectPools {
   field: {
     const wireValue = wireFields.get(1);
     if (wireValue === undefined) break field;
-    const value = wireValueToTsValueFns.string(wireValue);
+    const value = wireValue.type === WireType.Varint ? num2name[wireValue.value[0] as keyof typeof num2name] : undefined;
     if (value === undefined) break field;
     result.project = value;
   }
