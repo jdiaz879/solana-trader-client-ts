@@ -19,7 +19,6 @@ import {
 export declare namespace $.api {
   export type PostPerpOrderResponse = {
     transaction: string;
-    accountAddress: string;
   }
 }
 export type Type = $.api.PostPerpOrderResponse;
@@ -27,7 +26,6 @@ export type Type = $.api.PostPerpOrderResponse;
 export function getDefaultValue(): $.api.PostPerpOrderResponse {
   return {
     transaction: "",
-    accountAddress: "",
   };
 }
 
@@ -41,14 +39,12 @@ export function createValue(partialValue: Partial<$.api.PostPerpOrderResponse>):
 export function encodeJson(value: $.api.PostPerpOrderResponse): unknown {
   const result: any = {};
   if (value.transaction !== undefined) result.transaction = tsValueToJsonValueFns.string(value.transaction);
-  if (value.accountAddress !== undefined) result.accountAddress = tsValueToJsonValueFns.string(value.accountAddress);
   return result;
 }
 
 export function decodeJson(value: any): $.api.PostPerpOrderResponse {
   const result = getDefaultValue();
   if (value.transaction !== undefined) result.transaction = jsonValueToTsValueFns.string(value.transaction);
-  if (value.accountAddress !== undefined) result.accountAddress = jsonValueToTsValueFns.string(value.accountAddress);
   return result;
 }
 
@@ -58,12 +54,6 @@ export function encodeBinary(value: $.api.PostPerpOrderResponse): Uint8Array {
     const tsValue = value.transaction;
     result.push(
       [1, tsValueToWireValueFns.string(tsValue)],
-    );
-  }
-  if (value.accountAddress !== undefined) {
-    const tsValue = value.accountAddress;
-    result.push(
-      [2, tsValueToWireValueFns.string(tsValue)],
     );
   }
   return serialize(result);
@@ -79,13 +69,6 @@ export function decodeBinary(binary: Uint8Array): $.api.PostPerpOrderResponse {
     const value = wireValueToTsValueFns.string(wireValue);
     if (value === undefined) break field;
     result.transaction = value;
-  }
-  field: {
-    const wireValue = wireFields.get(2);
-    if (wireValue === undefined) break field;
-    const value = wireValueToTsValueFns.string(wireValue);
-    if (value === undefined) break field;
-    result.accountAddress = value;
   }
   return result;
 }
