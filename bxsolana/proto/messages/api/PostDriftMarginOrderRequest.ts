@@ -1,15 +1,9 @@
 import {
-  Type as PostOnlyParams,
-  name2num,
-  num2name,
-} from "../common/PostOnlyParams";
-import {
   tsValueToJsonValueFns,
   jsonValueToTsValueFns,
 } from "../../runtime/json/scalar";
 import {
   WireMessage,
-  WireType,
 } from "../../runtime/wire/index";
 import {
   default as serialize,
@@ -18,9 +12,6 @@ import {
   tsValueToWireValueFns,
   wireValueToTsValueFns,
 } from "../../runtime/wire/scalar";
-import {
-  default as Long,
-} from "../../runtime/Long";
 import {
   default as deserialize,
 } from "../../runtime/wire/deserialize";
@@ -36,7 +27,7 @@ export declare namespace $.api {
     amount: number;
     price: number;
     clientOrderID: string;
-    postOnly: PostOnlyParams;
+    postOnly: string;
   }
 }
 export type Type = $.api.PostDriftMarginOrderRequest;
@@ -52,7 +43,7 @@ export function getDefaultValue(): $.api.PostDriftMarginOrderRequest {
     amount: 0,
     price: 0,
     clientOrderID: "0",
-    postOnly: "PO_NONE",
+    postOnly: "",
   };
 }
 
@@ -74,7 +65,7 @@ export function encodeJson(value: $.api.PostDriftMarginOrderRequest): unknown {
   if (value.amount !== undefined) result.amount = tsValueToJsonValueFns.double(value.amount);
   if (value.price !== undefined) result.price = tsValueToJsonValueFns.double(value.price);
   if (value.clientOrderID !== undefined) result.clientOrderID = tsValueToJsonValueFns.uint64(value.clientOrderID);
-  if (value.postOnly !== undefined) result.postOnly = tsValueToJsonValueFns.enum(value.postOnly);
+  if (value.postOnly !== undefined) result.postOnly = tsValueToJsonValueFns.string(value.postOnly);
   return result;
 }
 
@@ -89,7 +80,7 @@ export function decodeJson(value: any): $.api.PostDriftMarginOrderRequest {
   if (value.amount !== undefined) result.amount = jsonValueToTsValueFns.double(value.amount);
   if (value.price !== undefined) result.price = jsonValueToTsValueFns.double(value.price);
   if (value.clientOrderID !== undefined) result.clientOrderID = jsonValueToTsValueFns.uint64(value.clientOrderID);
-  if (value.postOnly !== undefined) result.postOnly = jsonValueToTsValueFns.enum(value.postOnly) as PostOnlyParams;
+  if (value.postOnly !== undefined) result.postOnly = jsonValueToTsValueFns.string(value.postOnly);
   return result;
 }
 
@@ -152,7 +143,7 @@ export function encodeBinary(value: $.api.PostDriftMarginOrderRequest): Uint8Arr
   if (value.postOnly !== undefined) {
     const tsValue = value.postOnly;
     result.push(
-      [10, { type: WireType.Varint as const, value: new Long(name2num[tsValue as keyof typeof name2num]) }],
+      [10, tsValueToWireValueFns.string(tsValue)],
     );
   }
   return serialize(result);
@@ -228,7 +219,7 @@ export function decodeBinary(binary: Uint8Array): $.api.PostDriftMarginOrderRequ
   field: {
     const wireValue = wireFields.get(10);
     if (wireValue === undefined) break field;
-    const value = wireValue.type === WireType.Varint ? num2name[wireValue.value[0] as keyof typeof num2name] : undefined;
+    const value = wireValueToTsValueFns.string(wireValue);
     if (value === undefined) break field;
     result.postOnly = value;
   }
