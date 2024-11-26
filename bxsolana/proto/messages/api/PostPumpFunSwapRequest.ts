@@ -24,6 +24,7 @@ export declare namespace $.api {
     tokenAmount: number;
     solThreshold: number;
     isBuy: boolean;
+    slippage: number;
     computeLimit: number;
     computePrice: string;
     tip?: string;
@@ -39,6 +40,7 @@ export function getDefaultValue(): $.api.PostPumpFunSwapRequest {
     tokenAmount: 0,
     solThreshold: 0,
     isBuy: false,
+    slippage: 0,
     computeLimit: 0,
     computePrice: "0",
     tip: "0",
@@ -60,6 +62,7 @@ export function encodeJson(value: $.api.PostPumpFunSwapRequest): unknown {
   if (value.tokenAmount !== undefined) result.tokenAmount = tsValueToJsonValueFns.double(value.tokenAmount);
   if (value.solThreshold !== undefined) result.solThreshold = tsValueToJsonValueFns.double(value.solThreshold);
   if (value.isBuy !== undefined) result.isBuy = tsValueToJsonValueFns.bool(value.isBuy);
+  if (value.slippage !== undefined) result.slippage = tsValueToJsonValueFns.double(value.slippage);
   if (value.computeLimit !== undefined) result.computeLimit = tsValueToJsonValueFns.uint32(value.computeLimit);
   if (value.computePrice !== undefined) result.computePrice = tsValueToJsonValueFns.uint64(value.computePrice);
   if (value.tip !== undefined) result.tip = tsValueToJsonValueFns.uint64(value.tip);
@@ -74,6 +77,7 @@ export function decodeJson(value: any): $.api.PostPumpFunSwapRequest {
   if (value.tokenAmount !== undefined) result.tokenAmount = jsonValueToTsValueFns.double(value.tokenAmount);
   if (value.solThreshold !== undefined) result.solThreshold = jsonValueToTsValueFns.double(value.solThreshold);
   if (value.isBuy !== undefined) result.isBuy = jsonValueToTsValueFns.bool(value.isBuy);
+  if (value.slippage !== undefined) result.slippage = jsonValueToTsValueFns.double(value.slippage);
   if (value.computeLimit !== undefined) result.computeLimit = jsonValueToTsValueFns.uint32(value.computeLimit);
   if (value.computePrice !== undefined) result.computePrice = jsonValueToTsValueFns.uint64(value.computePrice);
   if (value.tip !== undefined) result.tip = jsonValueToTsValueFns.uint64(value.tip);
@@ -118,22 +122,28 @@ export function encodeBinary(value: $.api.PostPumpFunSwapRequest): Uint8Array {
       [6, tsValueToWireValueFns.bool(tsValue)],
     );
   }
+  if (value.slippage !== undefined) {
+    const tsValue = value.slippage;
+    result.push(
+      [7, tsValueToWireValueFns.double(tsValue)],
+    );
+  }
   if (value.computeLimit !== undefined) {
     const tsValue = value.computeLimit;
     result.push(
-      [7, tsValueToWireValueFns.uint32(tsValue)],
+      [8, tsValueToWireValueFns.uint32(tsValue)],
     );
   }
   if (value.computePrice !== undefined) {
     const tsValue = value.computePrice;
     result.push(
-      [8, tsValueToWireValueFns.uint64(tsValue)],
+      [9, tsValueToWireValueFns.uint64(tsValue)],
     );
   }
   if (value.tip !== undefined) {
     const tsValue = value.tip;
     result.push(
-      [9, tsValueToWireValueFns.uint64(tsValue)],
+      [10, tsValueToWireValueFns.uint64(tsValue)],
     );
   }
   return serialize(result);
@@ -188,19 +198,26 @@ export function decodeBinary(binary: Uint8Array): $.api.PostPumpFunSwapRequest {
   field: {
     const wireValue = wireFields.get(7);
     if (wireValue === undefined) break field;
+    const value = wireValueToTsValueFns.double(wireValue);
+    if (value === undefined) break field;
+    result.slippage = value;
+  }
+  field: {
+    const wireValue = wireFields.get(8);
+    if (wireValue === undefined) break field;
     const value = wireValueToTsValueFns.uint32(wireValue);
     if (value === undefined) break field;
     result.computeLimit = value;
   }
   field: {
-    const wireValue = wireFields.get(8);
+    const wireValue = wireFields.get(9);
     if (wireValue === undefined) break field;
     const value = wireValueToTsValueFns.uint64(wireValue);
     if (value === undefined) break field;
     result.computePrice = value;
   }
   field: {
-    const wireValue = wireFields.get(9);
+    const wireValue = wireFields.get(10);
     if (wireValue === undefined) break field;
     const value = wireValueToTsValueFns.uint64(wireValue);
     if (value === undefined) break field;
